@@ -155,12 +155,28 @@ def look_natural_muted(rgb):
     return x
 
 
+def look_ccd_flash(rgb):
+    """Point-and-shoot CCD snapshot look: cool clipped highlights, punchy
+    midtone contrast, slightly green-shifted shadows, hard highlight clip
+    (the on-camera-flash 'digicam' aesthetic). Pairs with a real on-camera
+    light for CCD-style flash stills."""
+    x = contrast(rgb, 1.22)                      # punchy snapshot contrast
+    x = saturation(x, 1.10)
+    x = lift_gamma_gain(x, lift=(0.0, 0.012, 0.01), gamma=(1.0, 1.02, 1.0),
+                        gain=(1.02, 1.0, 1.04))  # cool cast, slight green mids
+    x = split_tone(x, shadow_rgb=(0.42, 0.50, 0.52),
+                   highlight_rgb=(0.52, 0.52, 0.58), balance=0.5, amount=0.10)
+    x = highlight_rolloff(x, knee=0.88, strength=0.2)  # hard, near-clipped shoulder
+    return x
+
+
 LOOKS = {
     "kodak_warm_film": look_kodak_warm,
     "fuji_classic_neg": look_fuji_classic_neg,
     "cinematic_teal": look_cinematic_teal,
     "warm_vintage": look_warm_vintage,
     "natural_muted": look_natural_muted,
+    "ccd_flash": look_ccd_flash,
 }
 
 TITLES = {
@@ -169,6 +185,7 @@ TITLES = {
     "cinematic_teal": "Cinematic teal shadows",
     "warm_vintage": "Warm vintage film",
     "natural_muted": "Natural muted colours",
+    "ccd_flash": "CCD flash snapshot",
 }
 
 

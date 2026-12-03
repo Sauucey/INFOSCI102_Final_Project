@@ -20,15 +20,23 @@ prototyping only. No modification of the camera is performed or recommended yet.
 | `phase3/preview.py` | Side-by-side look comparison tool |
 | `phase4/PHASE4_FINDINGS.md` | Feasibility evidence from the real firmware |
 | `phase5/PHASE5_REPORT.md` | Final recommendation and supported workflow |
-| `phase3/luts/` | The generated LUTs (load these today in app/Studio/Premiere/DaVinci) |
+| `phase6/ROADMAP.md` | Engineering feasibility roadmap (native/SDK/firmware/alternatives/long-term) |
+| `phase6/bake_look.py` | Auto-bakes any `.cube` look into every photo/video (no manual editing; camera untouched) |
+| `phase3/luts/` | The six generated LUTs incl. `ccd_flash` (load today in app/Studio/Premiere/DaVinci, or via the baker) |
 
 ## Status
 - Phase 1 (research): done.
-- Phase 2 (offline analysis): toolkit ready; **needs you to download the official
-  firmware on Windows and run `analyze_firmware.py`** (this cloud sandbox cannot
-  reach insta360.com). Send me the two JSON outputs for Phase 4.
-- Phase 3 (offline PoC): working — LUTs + preview delivered.
+- Phase 2 (offline analysis): done — firmware parsed read-only on Windows.
+- Phase 3 (offline PoC): done — six LUTs + preview delivered.
 - Phase 4 (feasibility): done. Looks are internal colour tables; no microSD
   hook exists on this model; firmware reflash is the only in-camera route.
-- Phase 5 (report): done. **Recommendation: do not modify the camera.** See
-  `phase5/PHASE5_REPORT.md`.
+- Phase 5 (report): done. **Recommendation: do not modify the camera.**
+- Phase 6 (roadmap + automation): done. Feasibility answer to the six-question
+  brief + a working automated look-baker. See `phase6/ROADMAP.md`.
+
+## Bottom line
+Custom looks *baked in-camera, phone-free* are **not** officially/SDK/reversibly
+possible on this model (only a forbidden firmware reflash would do it). The
+camera's architecture would support it trivially if Insta360 exposed a user-LUT
+slot. Working today, camera-safe: pick the closest built-in look on-camera, and
+use `phase6/bake_look.py` to apply your exact custom looks automatically.
